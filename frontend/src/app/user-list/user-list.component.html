@@ -1,0 +1,34 @@
+<div class="container">
+    <div class="card">
+        <h2>Liste des Utilisateurs</h2>
+
+        <table class="user-table">
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Email</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let user of users">
+                    <td>{{ user.lastName }}</td>
+                    <td>{{ user.firstName }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-edit" (click)="editUser(user)">Modifier</button>
+                            <button class="btn-delete" (click)="deleteUser(user.id)">Supprimer</button>
+                        </div>
+                    </td>
+                </tr>
+                <tr *ngIf="users.length === 0">
+                    <td colspan="4" class="empty-msg">Aucun utilisateur trouvé.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button class="btn-add" (click)="goToRegister()">+ Ajouter un utilisateur</button>
+    </div>
+</div>
